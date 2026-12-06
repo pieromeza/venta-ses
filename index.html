@@ -1,0 +1,233 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venta SES Megaplaza</title>
+<style>
+/* VOICE: tablero de piso de tienda, directo y legible al paso
+   IDEA: la pizarra de avance que el jefe de tienda mira cada hora
+   PICTURE: barras por hora (tráfico vs venta) como pieza central
+   COLOUR/TYPE: azul Samsung #1428a0 dominante, celeste de apoyo, ámbar para alertas; Inter
+   LAYOUT: una columna en celular, dos desde 900px */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#1d2330;--mut:#667085;--line:#eceef3;--blue:#1428a0;--sky:#3ea6ff;--amb:#f0a020;--ok:#18a058}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head><body>
+<style>
+.top{position:sticky;top:0;z-index:3}
+.hd{background:var(--blue);color:#fff;padding:14px 16px 12px}
+.hd h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.hd .st{font-size:12.5px;opacity:.88;margin-top:3px}
+.hd .row{display:flex;gap:8px;align-items:center}.sp{flex:1}
+.hd select{flex:none;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:8px 6px;background:rgba(255,255,255,.16);color:#fff;min-height:36px;max-width:150px}.hd select option{color:#000}
+.hd button{flex:none;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:8px 11px;background:rgba(255,255,255,.16);color:#fff;min-height:36px;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:14px;font-weight:600;border:0;border-radius:20px;padding:8px 14px;background:var(--bg);color:var(--ink);white-space:nowrap;min-height:38px}
+.tabs button.on{background:var(--blue);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
+.lgn{max-width:340px;margin:40px auto;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.lgn input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.lgn button{width:100%;font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px;background:var(--blue);color:#fff;min-height:44px}
+.warn{background:#fff6e3;border:1px solid #f3d39a;color:#7a5300;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+</style>
+<div class="top"><header class="hd"><div class="row"><div><h1>Venta SES Megaplaza</h1><div class="st" id="st">Cargando…</div></div><span class="sp"></span><select id="dia" aria-label="Día"><option value="">En vivo</option></select><button id="igv">con IGV</button><button id="ref" aria-label="Actualizar">↻</button></div></header>
+<nav class="tabs" id="tabs"></nav></div>
+
+<style>
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(min-width:700px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.k{background:var(--card);border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.k .l{font-size:12px;color:var(--mut)}.k .v{font-size:clamp(20px,6vw,26px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.k .s{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:12px}
+h2{font-size:15px;margin:16px 2px 8px;color:var(--mut);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:11.5px;color:var(--mut);font-weight:600}
+tr.tot td{font-weight:800;border-bottom:0}
+tr.pend td{color:var(--mut)}
+.mut{color:var(--mut);font-size:12px}
+.bar{height:10px;border-radius:5px;background:var(--line);display:flex;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.as,tr[data-d]{cursor:pointer}.as .row{display:flex;gap:8px;align-items:baseline}
+.rk{display:inline-block;width:22px;color:var(--mut);font-weight:700}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.pills button{font:inherit;font-size:13px;border:0;border-radius:16px;padding:6px 12px;background:var(--card);color:var(--ink);min-height:34px}.pills button.on{background:var(--blue);color:#fff}
+.scroll{overflow-x:auto}
+.foot{font-size:12px;color:var(--mut);margin-top:18px;line-height:1.5}
+@media(min-width:900px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card{margin-bottom:0}}
+</style>
+<main class="wrap" id="main"><p class="mut">Cargando datos…</p></main>
+
+<script>
+{
+const MKT = /*MKT*/{"SM-A075MZKELTP":["A07 (128GB)","HHP"],"SM-A085MDBELTP":["A08 (128GB)","HHP"],"SM-A175FZKKLTP":["A17 (256GB)","HHP"],"SM-A185GZKCLTP":["A18 (256GB)","HHP"],"SM-A276BZKFLTP":["A27 5G (256GB)","HHP"],"SM-A376BLVFLTP":["A37 5G (256GB)","HHP"],"SM-A376BZAFLTP":["A37 5G (256GB)","HHP"],"SM-A576BDBNLTP":["A57 5G (256GB)","HHP"],"SM-A576BDBZLTP":["A57 5G (512GB)","HHP"],"SM-A576BZVNLTP":["A57 5G (256GB)","HHP"],"SM-A576BZVZLTP":["A57 5G (512GB)","HHP"],"SM-F761BZKJLTP":["Z Flip7 FE (128GB)","HHP"],"SM-S741BLGLLTP":["S26 FE (128GB)","HHP"],"SM-S741BLGMLTP":["S26 FE (256GB)","HHP"],"SM-S741BZKLLTP":["S26 FE (128GB)","HHP"],"SM-S741BZKMLTP":["S26 FE (256GB)","HHP"],"SM-S741BZVLLTP":["S26 FE (128GB)","HHP"],"SM-S741BZVMLTP":["S26 FE (256GB)","HHP"],"SM-S938BZKLLTP":["S25 U (256GB)","HHP"],"SM-S942BLBVLTP":["S26 (512GB)","HHP"],"SM-S942BZKVLTP":["S26 (512GB)","HHP"],"SM-S942BZVVLTP":["S26 (512GB)","HHP"],"SM-S942BZWVLTP":["S26 (512GB)","HHP"],"SM-S947BZKMLTP":["S26+ (512GB)","HHP"],"SM-S947BZVMLTP":["S26+ (512GB)","HHP"],"SM-S948BLBMLTP":["S26 U (512GB)","HHP"],"SM-S948BZKMLTP":["S26 U (512GB)","HHP"],"SM-S948BZKVLTP":["S26 U (1TB)","HHP"],"SM-S948BZVMLTP":["S26 U (512GB)","HHP"],"SM-S948BZWMLTP":["S26 U (512GB)","HHP"],"SM-X133NZAAPEO":["Tab A11 (64GB)","TAB"],"SM-X230NZAAPEO":["Tab A11+ (128GB)","TAB"],"SM-X400NZAAPEO":["Tab S10 Lite (128GB)","TAB"],"SM-X400NZAEPEO":["Tab S10 Lite (256GB)","TAB"],"SM-X400NZRAPEO":["Tab S10 Lite (128GB)","TAB"],"SM-X400NZSAPEO":["Tab S10 Lite (128GB)","TAB"],"SM-X520NLBAPEO":["Tab S10 FE (128GB)","TAB"],"SM-X520NLBEPEO":["Tab S10 FE (256GB)","TAB"],"SM-X520NZAAPEO":["Tab S10 FE (128GB)","TAB"],"SM-X520NZAEPEO":["Tab S10 FE (256GB)","TAB"],"SM-X520NZSAPEO":["Tab S10 FE (128GB)","TAB"],"SM-X520NZSEPEO":["Tab S10 FE (256GB)","TAB"],"SM-X620NLBAPEO":["Tab S10 FE+ (128GB)","TAB"],"SM-X620NLBEPEO":["Tab S10 FE+ (256GB)","TAB"],"SM-X620NZAAPEO":["Tab S10 FE+ (128GB)","TAB"],"SM-X620NZAEPEO":["Tab S10 FE+ (256GB)","TAB"],"SM-X620NZSAPEO":["Tab S10 FE+ (128GB)","TAB"],"SM-X620NZSEPEO":["Tab S10 FE+ (256GB)","TAB"],"SM-X730NZADPEO":["Tab S11 (128GB)","TAB"],"SM-X840NZADPEO":["Tab S12+ (256GB)","TAB"],"SM-X840NZAHPEO":["Tab S12+ (512GB)","TAB"],"SM-X840NZSHPEO":["Tab S12+ (512GB)","TAB"],"SM-X940NZADPEO":["Tab S12 Ultra (256GB)","TAB"],"SM-X940NZAHPEO":["Tab S12 Ultra (512GB)","TAB"],"SM-X940NZSDPEO":["Tab S12 Ultra (256GB)","TAB"],"SM-X940NZSHPEO":["Tab S12 Ultra (512GB)","TAB"],"EO-IC100BBEGWW":["DA Audio Type-C (cable)","ACCESORIOS"],"EP-DN975BBEGWW":["Type-C to Type-C 5A Cable Black","WEARABLE"],"EP-DX310JBEGWW":["Type-C to Type-C 1.8m Cable Black","WEARABLE"],"ET-SBL71MAEGWW":["Watch Ultra2 Peakform Band Camel","WEARABLE"],"ET-SBL71MBEGWW":["Watch Ultra2 Peakform Band Black","WEARABLE"],"ET-SBL71MJEGWW":["Watch Ultra2 Peakform Band Gray","WEARABLE"],"ET-SNL35LLEGWW":["Watch9 Sport Band M/L Blue","WEARABLE"],"ET-SNL35LUEGWW":["Watch9 Sport Band M/L Cream","WEARABLE"],"ET-SNL71MLEGWW":["Watch Ultra2 Marine Band Blue","WEARABLE"],"ET-SVL33LKEGWW":["Watch9 Fabric Band M/L Black","WEARABLE"],"ET-SVL33LLEGWW":["Watch9 Fabric Band M/L Blue","WEARABLE"],"ET-SVL70MKEGWW":["Watch Ultra2 Trail Band Black","WEARABLE"],"ET-SVL70MLEGWW":["Watch Ultra2 Trail Blue","WEARABLE"],"ET-SXL34SLEGWW":["Watch9 Misty Band M/L Blue","WEARABLE"],"ET-SXL34SMEGWW":["Watch9 Misty Band M/L Mint","WEARABLE"],"ET-SXL35LBEGWW":["Watch9 Misty Band M/L Black","WEARABLE"],"SM-L320NDAALTA":["Watch8 40mm","WEARABLE"],"SM-L320NZSALTA":["Watch8 40mm","WEARABLE"],"SM-L340NZEALTA":["Watch9 40mm","WEARABLE"],"SM-L340NZKALTA":["Watch9 40mm","WEARABLE"],"SM-L350NZKALTA":["Watch9 44mm","WEARABLE"],"SM-L350NZSALTA":["Watch9 44mm","WEARABLE"],"SM-L500NZKALTA":["Watch8 Classic 46mm","WEARABLE"],"SM-L715FZKAPEO":["Watch Ultra2","WEARABLE"],"SM-L715FZSAPEO":["Watch Ultra2","WEARABLE"],"SM-R410NZKALTA":["Buds Core","WEARABLE"],"SM-R410NZWALTA":["Buds Core","WEARABLE"],"SM-R420NZAALTA":["Buds3 FE","WEARABLE"],"SM-R420NZKALTA":["Buds3 FE","WEARABLE"],"SM-R540NZKALTA":["Buds4","WEARABLE"],"SM-R540NZWALTA":["Buds4","WEARABLE"],"SM-R640NZKALTA":["Buds4 Pro","WEARABLE"],"SM-R640NZWALTA":["Buds4 Pro","WEARABLE"],"EB-P4520XUEGWW":["20,000mAh Battery Pack (P4520)","ACCESORIOS"],"EF-CS741CTEGWW":["S26FE Clear Magnet Case","ACCESORIOS"],"EF-CS947CTEGWW":["M2 Clear Magnet Case None","ACCESORIOS"],"EF-CS948CTEGWW":["M3 Clear Magnet Case None","ACCESORIOS"],"EF-DX620UBEGWW":["Galaxy Tab S10 FE+ Book Cover KBD Slim (US Type)","ACCESORIOS"],"EF-DX720UBEGWW":["Galaxy Tab S10FE BookCover KBD Slim_US Type","ACCESORIOS"],"EF-ES741CBEGWW":["S26FE Silicone Magnet Case","ACCESORIOS"],"EF-ES741CLEGWW":["S26FE Silicone Magnet Case","ACCESORIOS"],"EF-ES741CMEGWW":["S26FE Silicone Magnet Case","ACCESORIOS"],"EF-ES942CBEGWW":["M1 Silicone Magnet Case","ACCESORIOS"],"EF-ES942CVEGWW":["M1 Silicone Magnet Case","ACCESORIOS"],"EF-ES947CBEGWW":["M2 Silicone Magnet Case","ACCESORIOS"],"EF-ES948CBEGWW":["M3 Silicone Magnet Case","ACCESORIOS"],"EF-ES948CJEGWW":["M3 Silicone Magnet Case","ACCESORIOS"],"EF-ES948CLEGWW":["M3 Silicone Magnet Case","ACCESORIOS"],"EF-ES948COEGWW":["M3 Silicone Magnet Case","ACCESORIOS"],"EF-ES948CVEGWW":["M3 Silicone Magnet Case","ACCESORIOS"],"EF-ES948CWEGWW":["M3 Silicone Magnet Case","ACCESORIOS"],"EF-OA576TBEGWW":["A57 Card Slot Case","ACCESORIOS"],"EF-OA576TJEGWW":["A57 Card Slot Case","ACCESORIOS"],"EF-PA376CVEGWW":["A37 Silicone Case","ACCESORIOS"],"EF-PA576CJEGWW":["A57 Silicone Case","ACCESORIOS"],"EF-PA576CNEGWW":["A57 Silicone Case","ACCESORIOS"],"EF-PA576CVEGWW":["A57 Silicone Case","ACCESORIOS"],"EF-QA376CTEGWW":["A37 Clear Case None","ACCESORIOS"],"EF-QA576CTEGWW":["A57 Clear Case None","ACCESORIOS"],"EF-QS741CTEGWW":["S26FE Clear Case","ACCESORIOS"],"EF-QS942CTEGWW":["M1 Clear Case None","ACCESORIOS"],"EF-QS947CTEGWW":["M2 Clear Case None","ACCESORIOS"],"EF-QS948CTEGWW":["M3 Clear Case None","ACCESORIOS"],"EF-RA376CBEGWW":["A37 Rugged Case","ACCESORIOS"],"EF-RA576CBEGWW":["A57 Rugged Case","ACCESORIOS"],"EF-RS942CBEGWW":["M1 Rugged Magnet Case","ACCESORIOS"],"EF-RS948CBEGWW":["M3 Rugged Magnet Case","ACCESORIOS"],"EF-SS741CBEGWW":["S26FE Slim Magnet Case","ACCESORIOS"],"EF-SS741CLEGWW":["S26FE Slim Magnet Case Bue","ACCESORIOS"],"EF-SS741CMEGWW":["S26FE Slim Magnet Case","ACCESORIOS"],"EF-SS947CBEGWW":["M2 Slim Magnet Case","ACCESORIOS"],"EF-SS948CBEGWW":["M3 Slim Magnet Case","ACCESORIOS"],"EF-SS948CJEGWW":["M3 Slim Magnet Case","ACCESORIOS"],"EF-SS948CLEGWW":["M3 Slim Magnet Case","ACCESORIOS"],"EF-SS948CVEGWW":["M3 Slim Magnet Case","ACCESORIOS"],"EP-L4020NBEGWW":["Car Charger 40W(25W+15W)","ACCESORIOS"],"EP-P2900BBEGWW":["Magnetic Wireless Charger (Qi2 25W)","ACCESORIOS"],"EP-T1510NBEGWW":["Travel Adapter 15W_PD (PA only)","ACCESORIOS"],"EP-T1510XBEGWW":["Travel Adapter 15W_PD","ACCESORIOS"],"EP-T2510NBEGWW":["Travel Adapter 25W ( TA only )","ACCESORIOS"],"EP-T2510NWEGWW":["Travel Adapter 25W ( TA only )","ACCESORIOS"],"EP-T2510XBEGWW":["Travel Adapter 25W ( TA + Cable )","ACCESORIOS"],"EP-T2510XWEGWW":["Travel Adapter 25W ( TA + Cable )","ACCESORIOS"],"EP-T4511NBEGWW":["Travel Adapter 45W_PD (TA only)","ACCESORIOS"],"EP-T4511XBEGWW":["Travel Adapter 45W_PD(w/ Cable)","ACCESORIOS"],"EP-T5020XBEGWW":["Travel Adapter (50W)_Duo + 01 Cable","ACCESORIOS"],"EP-T6010NBEGWW":["Travel Adapter 60W (TA only)","ACCESORIOS"]}/*FIN_MKT*/;
+const CIFRADO = true;  // el robot lo cambia a true al publicar en GitHub
+let KEY = null;
+const CEN = {SS01:'Tienda', SQ01:'Kiosko 1', SQ02:'Kiosko 2'}, CENS = ['SS01','SQ01','SQ02'], COLC = {SS01:'var(--blue)', SQ01:'var(--sky)', SQ02:'#9fd4ff'};
+const TABS = [['hoy','Resumen'],['hora','Por hora'],['ases','Asesores'],['mod','Modelos'],['mes','Mes'],['det','Detalle']];
+let D = null, dia = '', DIAS = [], igv = true, tab = 'hoy', cat = 'TODOS', abierto = {};
+try { tab = localStorage.getItem('ses_tab') || 'hoy'; igv = localStorage.getItem('ses_igv') !== '0'; } catch (e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const v = x => igv ? x * 1.18 : x;
+const fm = x => 'S/ ' + Math.round(x).toLocaleString('es-PE');
+const fk = x => Math.abs(x) >= 1000 ? (x / 1000).toLocaleString('es-PE', {maximumFractionDigits: 1}) + 'k' : Math.round(x).toString();
+const pct = (a, b) => b ? (a / b * 100).toLocaleString('es-PE', {maximumFractionDigits: 1}) + '%' : '—';
+const nom = n => { if (!n) return 'Sin asesor'; const p = n.trim().split(/\s+/); return p.length >= 3 ? p[2] + ' ' + p[0] : n; };
+const fdia = (n, o) => new Date(Date.UTC(1899, 11, 30) + n * 864e5).toLocaleDateString('es-PE', Object.assign({timeZone: 'UTC'}, o || {weekday: 'short', day: '2-digit', month: 'short'}));
+const hhmm = iso => iso ? new Date(iso).toLocaleTimeString('es-PE', {hour: '2-digit', minute: '2-digit', timeZone: 'America/Lima'}) : '—';
+const grp = (a, f) => a.reduce((o, x) => { const k = f(x); (o[k] = o[k] || []).push(x); return o; }, {});
+function catDe(l) { const m = MKT[l.sku]; if (m) return m[1]; const n = l.art.toUpperCase(), s = l.sku;
+  if (l.cat === 'SERVICIOS') return 'SERV'; if (/^SM-R|BUDS/.test(s + n) || /^SM-L|WATCH/.test(s) || /WATCH/.test(n)) return 'WEARABLE';
+  if (/^SM-X/.test(s) || /^TAB/.test(n)) return 'TAB'; if (/^SM-[ASMFZ]/.test(s)) return 'HHP'; return 'ACCESORIOS'; }
+function sum(ls) { const d = new Set(); let venta = 0, und = 0; ls.forEach(l => { venta += l.monto; und += l.und; if (l.monto > 0) d.add(l.doc); }); return {venta, und, bol: d.size}; }
+
+function preparar(J) {
+  const V = J.venta, T = J.trafico;
+  const L = V.lineas.map(r => { const l = {centro: r[0], hora: r[1], h: parseInt(r[1], 10), doc: r[2], sku: r[3], art: r[4], cat: r[5], pago: r[6], monto: r[7], asesor: r[8]};
+    l.mkt = MKT[l.sku] ? MKT[l.sku][0] : l.art; l.catS = l.cat === 'SERVICIOS' ? 'SERV' : catDe(l); l.und = l.catS === 'SERV' ? 0 : Math.sign(l.monto); return l; });
+  const trH = {}; (T && T.hora ? T.hora.cats : []).forEach((h, i) => trH[h] = T.hora.zonas.reduce((s, z) => s + (z.data[i] || 0), 0));
+  const trD = {}; (T && T.dia ? T.dia.cats : []).forEach((d, i) => trD[d] = T.dia.zonas.reduce((s, z) => s + (z.data[i] || 0), 0));
+  const zonasHoy = T && T.hora ? T.hora.zonas.map(z => ({zona: z.zona, total: z.data.reduce((a, b) => a + b, 0)})) : [];
+  const fechaISO = new Date(Date.UTC(1899, 11, 30) + V.fecha * 864e5).toISOString().slice(0, 10);
+  const mismoDia = T && T.fecha === fechaISO;
+  const hastaH = parseInt(V.ventasHasta, 10);
+  return {J, V, T, L, trH: mismoDia ? trH : {}, trD, zonasHoy, hastaH, fechaISO};
+}
+
+function pintar() {
+  if (!D) return;
+  const {J, V, T} = D;
+  $('st').textContent = dia ? fdia(V.fecha, {weekday: 'long', day: '2-digit', month: 'long'}) + ' · día cerrado' + (T ? ' · tráfico ' + Object.values(D.trH).reduce((a, b) => a + b, 0) : '') : fdia(V.fecha) + ' · ventas hasta ' + V.ventasHasta + ' · tráfico ' + (T ? 'al ' + hhmm(T.leido) : 'sin dato') + ' · act. ' + hhmm(J.generado);
+  $('igv').textContent = igv ? 'con IGV' : 'sin IGV';
+  $('tabs').innerHTML = TABS.map(t => `<button data-t="${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('');
+  const ahoraH = +new Date().toLocaleString('en-US', {hour: 'numeric', hour12: false, timeZone: 'America/Lima'});
+  const viejo = !dia && ahoraH >= 11 && ahoraH <= 23 && Date.now() - new Date(J.generado).getTime() > 2 * 3600e3;
+  let h = dia ? `<div class="warn">Viendo el ${esc(fdia(V.fecha, {weekday: 'long', day: '2-digit', month: 'long'}))}. <a href="#" data-vivo>Volver a hoy en vivo</a></div>` : '';
+  h += viejo ? `<div class="warn">Los datos no se actualizan desde las ${hhmm(J.generado)}. La actualización depende del servidor de casa que extrae de Qlik.</div>` : '';
+  h += ({hoy: vHoy, hora: vHora, ases: vAses, mod: vMod, mes: vMes, det: vDet}[tab] || vHoy)();
+  h += `<p class="foot">Venta de Qlik (se carga con ~1 h de retraso: hoy incluye boletas hasta las ${esc(V.ventasHasta)}). Tráfico del contador tbRetail, casi en tiempo real. Unidades = líneas de boleta sin servicios. Conversión = boletas ÷ personas que entraron, comparando solo horas ya cargadas en Qlik.</p>`;
+  if (CIFRADO) h += '<p class="foot"><a href="#" data-salir>Cerrar sesión en este dispositivo</a></p>';
+  $('main').innerHTML = h;
+}
+const kpi = (l, x, s) => `<div class="k"><div class="l">${l}</div><div class="v">${x}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+
+function trHasta(hasta) { return Object.entries(D.trH).filter(([h]) => +h <= hasta).reduce((s, [, n]) => s + n, 0); }
+function vHoy() {
+  const L = D.L, t = sum(L), trTot = Object.values(D.trH).reduce((a, b) => a + b, 0), trCmp = trHasta(D.hastaH);
+  let o = '<div class="kp">' + kpi('Venta', fm(v(t.venta))) + kpi('Unidades', t.und) + kpi('Boletas', t.bol, 'ticket ' + fm(t.bol ? v(t.venta) / t.bol : 0))
+    + kpi('Tráfico', trTot.toLocaleString('es-PE'), 'personas') + kpi('Conversión', pct(t.bol, trCmp), 'hasta las ' + D.hastaH + 'h') + kpi('Venta por visita', trCmp ? fm(v(t.venta) / trCmp) : '—') + '</div>';
+  o += '<div class="two"><div><h2>Por canal</h2><div class="card"><table><tr><th>Canal</th><th>Und</th><th>Bol.</th><th>Venta</th><th>%</th></tr>';
+  CENS.forEach(c => { const s = sum(L.filter(l => l.centro === c)); o += `<tr><td>${CEN[c]} <span class="mut">${c}</span></td><td>${s.und}</td><td>${s.bol}</td><td>${fm(v(s.venta))}</td><td>${pct(s.venta, t.venta)}</td></tr>`; });
+  o += '</table></div></div><div><h2>Por categoría</h2><div class="card"><table><tr><th>Categoría</th><th>Und</th><th>Venta</th></tr>';
+  const pc = grp(L.filter(l => l.catS !== 'SERV'), l => l.catS);
+  Object.keys(pc).sort((a, b) => sum(pc[b]).venta - sum(pc[a]).venta).forEach(k => { const s = sum(pc[k]); o += `<tr><td>${esc(k)}</td><td>${s.und}</td><td>${fm(v(s.venta))}</td></tr>`; });
+  o += '</table></div></div></div><h2>Top asesores del día</h2><div class="card"><table>';
+  const A = grp(L, l => l.asesor);
+  Object.keys(A).sort((a, b) => sum(A[b]).venta - sum(A[a]).venta).slice(0, 5).forEach((k, i) => { const s = sum(A[k]); o += `<tr><td><span class="rk">${i + 1}</span>${esc(nom(k))}</td><td>${s.und} und</td><td>${fm(v(s.venta))}</td></tr>`; });
+  o += '</table></div>';
+  return o;
+}
+function vHora() {
+  const L = D.L, H = grp(L, l => l.h), hs = new Set([...Object.keys(H), ...Object.keys(D.trH)].map(Number).filter(h => h >= 8 && h <= 23));
+  const arr = [...hs].sort((a, b) => a - b); let max = 1, acum = 0, tr = 0;
+  arr.forEach(h => max = Math.max(max, sum(H[h] || []).venta));
+  let o = '<div class="card"><div class="lg">' + CENS.map(c => `<span><i style="background:${COLC[c]}"></i>${CEN[c]}</span>`).join('') + '</div><div class="scroll"><table><tr><th>Hora</th><th>Tráfico</th><th>Bol.</th><th>Conv.</th><th style="min-width:80px"></th><th>Und</th><th>Venta</th><th>Acum.</th></tr>';
+  arr.forEach(h => { const ls = H[h] || [], s = sum(ls), t = D.trH[h] || 0, pend = h > D.hastaH; acum += s.venta; tr += t;
+    const seg = CENS.map(c => { const x = sum(ls.filter(l => l.centro === c)).venta; return x > 0 ? `<i style="width:${x / max * 100}%;background:${COLC[c]}"></i>` : ''; }).join('');
+    o += `<tr class="${pend ? 'pend' : ''}"><td>${String(h).padStart(2, '0')}h</td><td>${t || '—'}</td><td>${pend ? '…' : s.bol}</td><td>${pend ? '—' : pct(s.bol, t)}</td><td><div class="bar">${seg}</div></td><td>${pend ? '…' : s.und}</td><td>${pend ? 'pend.' : fk(v(s.venta))}</td><td>${pend ? '' : fk(v(acum))}</td></tr>`; });
+  const s = sum(L); o += `<tr class="tot"><td>Total</td><td>${tr}</td><td>${s.bol}</td><td>${pct(s.bol, trHasta(D.hastaH))}</td><td></td><td>${s.und}</td><td>${fk(v(s.venta))}</td><td></td></tr></table></div>`;
+  return o + `<p class="mut">Horas después de las ${D.hastaH}h: el tráfico ya está, la venta aún no llega a Qlik.</p></div>`;
+}
+function vAses() {
+  const L = D.L, A = grp(L, l => l.asesor); let o = '<h2>Del día</h2>';
+  Object.keys(A).sort((a, b) => sum(A[b]).venta - sum(A[a]).venta).forEach((k, i) => { const s = sum(A[k]), eq = A[k].filter(l => /HHP|TAB|WEARABLE/.test(l.catS)).reduce((t, l) => t + l.und, 0);
+    o += `<div class="card as" data-a="${esc(k)}"><div class="row"><b><span class="rk">${i + 1}</span>${esc(nom(k))}</b><span class="sp"></span><b>${fm(v(s.venta))}</b></div><div class="mut">${s.und} und · ${eq} equipos · ${s.bol} boletas · ticket ${fm(s.bol ? v(s.venta) / s.bol : 0)}</div>`;
+    if (abierto[k]) { const hh = grp(A[k], l => l.h); o += '<table><tr><th>Hora</th><th>Und</th><th>Venta</th></tr>' + Object.keys(hh).sort((a, b) => a - b).map(x => { const q = sum(hh[x]); return `<tr><td>${x}h</td><td>${q.und}</td><td>${fm(v(q.venta))}</td></tr>`; }).join('') + '</table>';
+      const mm = grp(A[k].filter(l => l.catS !== 'SERV'), l => l.mkt); o += '<table><tr><th>Producto</th><th>Und</th><th>Venta</th></tr>' + Object.keys(mm).map(x => { const q = sum(mm[x]); return `<tr><td>${esc(x)}</td><td>${q.und}</td><td>${fm(v(q.venta))}</td></tr>`; }).join('') + '</table>';
+    } else o += '<div class="mut">Toca para ver por hora y productos</div>';
+    o += '</div>'; });
+  const M = (D.V.asesorMes || []).slice().sort((a, b) => b[1] - a[1]), tm = M.reduce((s, r) => s + r[1], 0);
+  o += `<h2>${dia ? 'Mes completo' : 'Acumulado del mes'}</h2><div class="card"><table><tr><th>Asesor</th><th>Bol.</th><th>Venta</th><th>%</th></tr>` + M.map((r, i) => `<tr><td><span class="rk">${i + 1}</span>${esc(nom(r[0]))}</td><td>${r[2]}</td><td>${fm(v(r[1]))}</td><td>${pct(r[1], tm)}</td></tr>`).join('') + `<tr class="tot"><td>Total</td><td>${M.reduce((s, r) => s + r[2], 0)}</td><td>${fm(v(tm))}</td><td></td></tr></table></div>`;
+  return o;
+}
+function vMod() {
+  const cats = ['TODOS', 'HHP', 'TAB', 'WEARABLE', 'ACCESORIOS'];
+  let o = '<div class="pills">' + cats.map(c => `<button data-c="${c}" class="${cat === c ? 'on' : ''}">${c}</button>`).join('') + '</div>';
+  const F = D.L.filter(l => l.catS !== 'SERV' && (cat === 'TODOS' || l.catS === cat)), M = grp(F, l => l.mkt), s = sum(F);
+  o += '<div class="card"><table><tr><th>MKT name</th><th>Und</th><th>Venta</th></tr>' + Object.keys(M).sort((a, b) => sum(M[b]).und - sum(M[a]).und || sum(M[b]).venta - sum(M[a]).venta)
+    .map(k => { const q = sum(M[k]); return `<tr><td>${esc(k)}${MKT[M[k][0].sku] ? '' : ' <span class="mut">(sin homologar)</span>'}</td><td>${q.und}</td><td>${fm(v(q.venta))}</td></tr>`; }).join('');
+  return o + `<tr class="tot"><td>Total</td><td>${s.und}</td><td>${fm(v(s.venta))}</td></tr></table></div>`;
+}
+function vMes() {
+  const md = grp(D.V.mesDia || [], r => r[0]); let T = {venta: 0, und: 0, bol: 0, tr: 0};
+  let o = '<div class="card scroll"><table><tr><th>Día</th><th>Tráfico</th><th>Bol.</th><th>Conv.</th><th>Und</th><th>Venta</th><th>Ticket</th></tr>';
+  Object.keys(md).map(Number).sort((a, b) => b - a).forEach(n => { const rs = md[n], venta = rs.reduce((s, r) => s + r[2], 0), und = rs.reduce((s, r) => s + r[3], 0), bol = rs.reduce((s, r) => s + r[4], 0);
+    const iso = new Date(Date.UTC(1899, 11, 30) + n * 864e5).toISOString().slice(0, 10), tr = D.trD[iso] || 0, hoy = n === D.V.fecha;
+    T.venta += venta; T.und += und; T.bol += bol; T.tr += tr;
+    const vivo = !dia && hoy, ir = vivo ? '' : DIAS.includes(iso) ? iso : null;
+    o += `<tr${ir !== null ? ` data-d="${ir}"` : ''}><td>${fdia(n)}${vivo ? ' <span class="mut">(parcial)</span>' : ''}${ir !== null && !(dia && hoy) ? ' <span class="mut">›</span>' : ''}</td><td>${tr || '—'}</td><td>${bol}</td><td>${vivo ? '—' : pct(bol, tr)}</td><td>${und}</td><td>${fm(v(venta))}</td><td>${fm(bol ? v(venta) / bol : 0)}</td></tr>`; });
+  o += `<tr class="tot"><td>Mes</td><td>${T.tr}</td><td>${T.bol}</td><td>${pct(T.bol, T.tr)}</td><td>${T.und}</td><td>${fm(v(T.venta))}</td><td>${fm(T.bol ? v(T.venta) / T.bol : 0)}</td></tr></table></div>`;
+  const pc = grp(D.V.mesDia || [], r => r[1]);
+  o += '<h2>Mes por canal</h2><div class="card"><table><tr><th>Canal</th><th>Und</th><th>Bol.</th><th>Venta</th></tr>' + CENS.filter(c => pc[c]).map(c => `<tr><td>${CEN[c]}</td><td>${pc[c].reduce((s, r) => s + r[3], 0)}</td><td>${pc[c].reduce((s, r) => s + r[4], 0)}</td><td>${fm(v(pc[c].reduce((s, r) => s + r[2], 0)))}</td></tr>`).join('') + '</table></div>';
+  return o + (DIAS.length ? '<p class="mut">Toca un día para verlo completo.</p>' : '');
+}
+function vDet() {
+  return '<div class="card"><table><tr><th>Hora</th><th>Producto</th><th>Venta</th></tr>' + D.L.slice().sort((a, b) => b.hora.localeCompare(a.hora)).map(l =>
+    `<tr><td>${esc(l.hora)}</td><td>${esc(l.mkt)}<div class="mut">${esc(nom(l.asesor))} · ${esc(CEN[l.centro] || l.centro)} · ${esc(l.pago)}</div></td><td>${fm(v(l.monto))}</td></tr>`).join('') + '</table></div>';
+}
+
+const b64 = t => Uint8Array.from(atob(t.trim()), c => c.charCodeAt(0));
+async function derivar(pw) {
+  const r = await fetch('d/sal.json?t=' + Date.now(), {cache: 'no-store'}), s = await r.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(s.sal), iterations: s.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+}
+async function leer(p) {
+  const url = CIFRADO ? 'd/' + p.replace(/\.json$/, '.enc') : p;
+  const r = await fetch(url + '?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status);
+  if (!CIFRADO) return r.json();
+  const b = b64(await r.text());
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, KEY, b.slice(12))));
+}
+function pedirClave(msg) {
+  $('st').textContent = 'Acceso privado';
+  $('main').innerHTML = `<form class="lgn" id="lgn"><b>Ingresa la contraseña</b><div class="mut">Se recordará en este dispositivo.</div><input id="pw" type="password" autocomplete="current-password" aria-label="Contraseña" required>${msg ? `<div class="warn">${esc(msg)}</div>` : ''}<button>Entrar</button></form>`;
+  $('pw').focus();
+}
+async function entrar(pw, guardar) {
+  try { KEY = await derivar(pw); await leer('data.json'); }
+  catch (e) { KEY = null; try { localStorage.removeItem('ses_pw'); } catch (x) {} pedirClave(guardar ? 'Contraseña incorrecta.' : ''); return; }
+  if (guardar) try { localStorage.setItem('ses_pw', pw); } catch (x) {}
+  await leerDias(); cargar();
+}
+function salir() { try { localStorage.removeItem('ses_pw'); } catch (x) {} KEY = null; D = null; pedirClave(''); }
+async function leerDias() {
+  try { DIAS = await leer('dias/index.json'); } catch (e) { return; }
+  $('dia').innerHTML = '<option value="">En vivo</option>' + DIAS.map(f => `<option value="${esc(f)}">${esc(fdia((Date.parse(f) - Date.UTC(1899, 11, 30)) / 864e5))}</option>`).join('');
+  $('dia').value = dia;
+}
+async function cargar() {
+  if (CIFRADO && !KEY) return;
+  try { D = preparar(await leer(dia ? 'dias/' + dia + '.json' : 'data.json')); pintar(); }
+  catch (e) { $('main').innerHTML = '<div class="warn">No se pudieron leer los datos. Prueba ↻ en un momento.</div>'; }
+}
+function irDia(f) { dia = f; $('dia').value = f; D = null; cargar(); window.scrollTo(0, 0); }
+$('dia').addEventListener('change', e => irDia(e.target.value));
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; try { localStorage.setItem('ses_tab', tab); } catch (x) {} pintar(); window.scrollTo(0, 0); });
+$('main').addEventListener('submit', e => { if (e.target.id === 'lgn') { e.preventDefault(); entrar($('pw').value, true); } });
+$('main').addEventListener('click', e => { if (e.target.closest('[data-salir]')) { e.preventDefault(); salir(); return; } const dd = e.target.closest('[data-d]'); if (dd) { irDia(dd.dataset.d); return; } if (e.target.closest('[data-vivo]')) { e.preventDefault(); irDia(''); return; } const c = e.target.closest('[data-c]'); if (c) { cat = c.dataset.c; pintar(); return; } const a = e.target.closest('[data-a]'); if (a) { abierto[a.dataset.a] = !abierto[a.dataset.a]; pintar(); } });
+$('igv').addEventListener('click', () => { igv = !igv; try { localStorage.setItem('ses_igv', igv ? '1' : '0'); } catch (x) {} pintar(); });
+$('ref').addEventListener('click', () => { leerDias(); cargar(); });
+if (CIFRADO) { let pw = null; try { pw = localStorage.getItem('ses_pw'); } catch (e) {} pw ? entrar(pw, false) : pedirClave(''); }
+else leerDias().then(cargar);
+setInterval(() => { if (!dia && (!CIFRADO || KEY)) { leerDias(); cargar(); } }, 5 * 60e3);
+}
+</script>
+</body></html>
+
+</body></html>
