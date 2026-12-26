@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telefonía · Especialistas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head><body>
+<style>
+/* VOICE: tablero de piso de tienda, directo y legible al paso
+   IDEA: la pizarra de avance que el jefe de tienda mira cada hora
+   PICTURE: barras por hora (tráfico vs venta) como pieza central
+   COLOUR/TYPE: azul Samsung #1428a0 dominante, celeste de apoyo, ámbar para alertas; Inter
+   LAYOUT: una columna en celular, dos desde 900px */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f4f5f7;--card:#fff;--ink:#1d2330;--mut:#667085;--line:#eceef3;--blue:#0b6e4f;--sky:#3ea6ff;--amb:#f0a020;--ok:#18a058}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{position:sticky;top:0;z-index:3}
+.hd{background:var(--blue);color:#fff;padding:14px 16px 12px}
+.hd h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.hd .st{font-size:12.5px;opacity:.88;margin-top:3px}
+.hd .row{display:flex;gap:8px;align-items:center}.sp{flex:1}
+.hd select{flex:none;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:8px 6px;background:rgba(255,255,255,.16);color:#fff;min-height:36px;max-width:150px}.hd select option{color:#000}
+.hd button{flex:none;font:inherit;font-size:13px;font-weight:700;border:0;border-radius:9px;padding:8px 11px;background:rgba(255,255,255,.16);color:#fff;min-height:36px;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-size:14px;font-weight:600;border:0;border-radius:20px;padding:8px 14px;background:var(--bg);color:var(--ink);white-space:nowrap;min-height:38px}
+.tabs button.on{background:var(--blue);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
+.lgn{max-width:340px;margin:40px auto;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.lgn input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.lgn button{width:100%;font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px;background:var(--blue);color:#fff;min-height:44px}
+.warn{background:#fff6e3;border:1px solid #f3d39a;color:#7a5300;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:10px}
+</style>
+<style>
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(min-width:700px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.k{background:var(--card);border-radius:14px;padding:11px 13px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.k .l{font-size:12px;color:var(--mut)}.k .v{font-size:clamp(20px,6vw,26px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.k .s{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05);margin-bottom:12px}
+h2{font-size:15px;margin:16px 2px 8px;color:var(--mut);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:11.5px;color:var(--mut);font-weight:600}
+tr.tot td{font-weight:800;border-bottom:0}
+tr.pend td{color:var(--mut)}
+.mut{color:var(--mut);font-size:12px}
+.bar{height:10px;border-radius:5px;background:var(--line);display:flex;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.as,tr[data-d]{cursor:pointer}.as .row{display:flex;gap:8px;align-items:baseline}
+.rk{display:inline-block;width:22px;color:var(--mut);font-weight:700}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.pills button{font:inherit;font-size:13px;border:0;border-radius:16px;padding:6px 12px;background:var(--card);color:var(--ink);min-height:34px}.pills button.on{background:var(--blue);color:#fff}
+.scroll{overflow-x:auto}
+.foot{font-size:12px;color:var(--mut);margin-top:18px;line-height:1.5}
+@media(min-width:900px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card{margin-bottom:0}}
+</style>
+<style>.hb{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:18px}.hb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10.5px;color:var(--mut)}
+.hb i{display:block;width:100%;background:var(--blue);border-radius:4px 4px 0 0;min-height:1px}.hb b{font-size:10px;color:var(--ink);font-weight:700}
+.ok{color:var(--ok)}.bad{color:#c0392b}
+.mt{border-collapse:separate;border-spacing:0;font-size:12.5px}.mt th,.mt td{padding:6px 7px}.mt td:first-child,.mt th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:150px;max-width:190px;white-space:normal;box-shadow:1px 0 0 var(--line)}
+.mt td.nm{overflow-wrap:anywhere;word-break:break-word}.mt td.z{color:#c8ccd4}.mt tr.tot td{background:#f7f8fa}.mt .nm{font-size:12px;line-height:1.25}
+.lgn label{display:block;font-size:13px;color:var(--mut);margin-top:6px}</style>
+<div class="top"><header class="hd"><div class="row"><div><h1>Telefonía · Especialistas</h1><div class="st" id="st">Cargando…</div></div><span class="sp"></span><select id="dia" aria-label="Día"><option value="">Hoy</option></select>
+<button id="ref" aria-label="Actualizar">↻</button><button id="out" aria-label="Salir" hidden>Salir</button></div></header>
+<nav class="tabs" id="tabs"></nav></div>
+<main class="wrap" id="main"><p class="mut">Cargando datos…</p></main>
+<script>
+{
+const CIFRADO = true;  // el robot lo cambia a true al publicar en GitHub
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+let D = null, KEY = null, BASE = 'd/', tab = 'res', sel = '', igv = false, dia = '', cel = 'u', sf = 'todo';
+try { tab = localStorage.getItem('tel_tab') || 'res'; } catch (e) {}
+const v = x => x;   // todo sin IGV (las cuotas también son sin IGV)
+const fm = x => 'S/ ' + Math.round(x).toLocaleString('es-PE');
+const pc = x => isFinite(x) ? Math.round(x * 100) + '%' : '–';
+const fser = n => new Date(Date.UTC(1899, 11, 30) + n * 864e5);
+function preparar(d) {
+  const V = d.venta, T = d.tiendas, f = fser(V.fecha), dm = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 0)).getUTCDate();
+  const hh = dia ? 22 : (parseInt(V.ventasHasta, 10) || 0), frac = Math.min(Math.max((hh - 10) / 12, 0), 1);
+  const trans = f.getUTCDate() - 1 + frac;
+  const t = {}; T.forEach(x => t[x.cod] = Object.assign({}, x, {hoy: 0, uh: 0, mes: 0, um: 0, hor: {}, sim: [0, 0, 0, 0], rec: [0, 0, 0, 0]}));
+  V.hora.forEach(([c, h, l, m, u]) => { const x = t[c]; if (!x) return;
+    if (l === 'DESBLOQUEADOS') { x.hoy += m; x.uh += u; x.hor[h] = (x.hor[h] || [0, 0]); x.hor[h][0] += m; x.hor[h][1] += u; }
+    if (l === 'SIMCARD') { x.sim[0] += u; x.sim[1] += m; } if (l === 'RECARGAS') { x.rec[0] += u; x.rec[1] += m; } });
+  if (V.diaRep) Object.values(t).forEach(x => { const r = V.diaRep[x.cod] || [0, 0]; x.hoy = r[0]; x.uh = r[1]; });   // día cerrado: total del reporte
+  V.mes.forEach(([fe, c, l, m, u]) => { const x = t[c]; if (!x) return;
+    if (l === 'DESBLOQUEADOS') { x.mes += m; x.um += u; } if (l === 'SIMCARD') { x.sim[2] += u; x.sim[3] += m; } if (l === 'RECARGAS') { x.rec[2] += u; x.rec[3] += m; } });
+  return {V, H: d.habla, HV: d.hablaVivo, L: T.map(x => t[x.cod]), dm, trans, ideal: trans / dm, f, US: !!d.usuario, M: V.mod, S: d.stock};
+}
+function pintar() {
+  if (!D) return;
+  $('st').textContent = `${dia ? 'Cierre' : 'Ventas hasta ' + D.V.ventasHasta} · ${D.f.getUTCDate()}/${D.f.getUTCMonth() + 1} · avance ideal ${pc(D.ideal)} · montos sin IGV`;
+  if (D.US && D.L.length === 1) sel = D.L[0].cod;
+  document.querySelector('.hd h1').textContent = D.US && D.L.length === 1 ? D.L[0].tienda : 'Telefonía · Especialistas';
+  $('out').hidden = !CIFRADO;
+  $('tabs').innerHTML = [['res', 'Resumen'], ['hora', 'Por hora'], ['mes', 'Avance del mes'], ['stock', 'Stock'], ['habla', 'Habla+']].map(([k, n]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('');
+  $('main').innerHTML = tab === 'hora' ? horas() : tab === 'habla' ? habla() : tab === 'mes' ? avance() : tab === 'stock' ? stock() : resumen();
+}
+function resumen() {
+  const L = D.L, s = k => L.reduce((a, x) => a + x[k], 0), cu = L.reduce((a, x) => a + (x.cuota || 0), 0);
+  const proy = x => D.trans > 0 ? x.mes / D.trans * D.dm : 0;   // sin IGV (cuotas sin IGV)
+  let h = `<div class="kp"><div class="k"><div class="l">Desbloqueados hoy</div><div class="v">${fm(v(s('hoy')))}</div><div class="s">${s('uh')} und</div></div>
+  <div class="k"><div class="l">Mes</div><div class="v">${fm(v(s('mes')))}</div><div class="s">${s('um')} und · ${pc(s('mes') / cu)} de cuota</div></div>
+  <div class="k"><div class="l">Proyección cierre</div><div class="v">${fm(v(L.reduce((a, x) => a + proy(x), 0)))}</div><div class="s">cuota ${fm(v(cu))}</div></div></div>`;
+  h += '<div class="card scroll"><table><tr><th>Tienda</th><th>Hoy</th><th>Und</th><th>Cuota</th><th>Avance mes</th><th>% cuota</th><th>Proy.</th></tr>' + L.map(x => {
+    const p = x.cuota ? x.mes / x.cuota : NaN, cls = !isFinite(p) ? '' : p >= D.ideal ? 'ok' : 'bad';
+    return `<tr data-s="${esc(x.cod)}"><td><b>${esc(x.tienda)}</b><div class="mut">${esc(x.esp)}</div></td><td>${fm(v(x.hoy))}</td><td>${x.uh}</td><td>${x.cuota ? fm(v(x.cuota)) : '–'}</td><td>${fm(v(x.mes))}</td><td class="${cls}">${pc(p)}</td><td>${x.cuota ? pc(proy(x) / x.cuota) : '–'}</td></tr>`; }).join('');
+  h += `<tr class="tot"><td>Total</td><td>${fm(v(s('hoy')))}</td><td>${s('uh')}</td><td>${fm(v(cu))}</td><td>${fm(v(s('mes')))}</td><td>${pc(s('mes') / cu)}</td><td></td></tr></table></div>`;
+  return h + `<p class="foot">Desbloqueados, Retail + Kiosko, toda la venta de la tienda (no solo la del especialista). % cuota en verde si va igual o mejor que el avance ideal (${pc(D.ideal)}).${D.US ? '' : ' Toca una tienda para ver su venta por hora.'}</p>`;
+}
+function horas() {
+  const L = sel ? D.L.filter(x => x.cod === sel) : D.L, H = {};
+  L.forEach(x => Object.entries(x.hor).forEach(([h, a]) => { H[h] = H[h] || [0, 0]; H[h][0] += a[0]; H[h][1] += a[1]; }));
+  const hs = []; for (let i = 9; i <= 22; i++) hs.push(String(i).padStart(2, '0'));
+  const mx = Math.max(1, ...hs.map(h => (H[h] || [0])[0]));
+  let p = D.US ? '' : `<div class="pills"><button data-s="" class="${sel ? '' : 'on'}">Todas</button>` + D.L.map(x => `<button data-s="${esc(x.cod)}" class="${sel === x.cod ? 'on' : ''}">${esc(x.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  p += '<div class="card"><div class="hb">' + hs.map(h => { const a = H[h] || [0, 0]; return `<div><b>${a[1] || ''}</b><i style="height:${a[0] / mx * 100}%"></i>${h}</div>`; }).join('') + '</div><div class="mut">Barras: venta por hora · número: unidades</div></div>';
+  p += '<div class="card"><table><tr><th>Hora</th><th>Venta</th><th>Und</th></tr>' + hs.filter(h => H[h]).map(h => `<tr><td>${h}:00</td><td>${fm(v(H[h][0]))}</td><td>${H[h][1]}</td></tr>`).join('') + '</table></div>';
+  return p;
+}
+function habla() {
+  const H = D.HV, R = D.H;
+  if (!H && !R) return '<div class="warn">Aún no hay datos de Habla+.</div>';
+  const g = (x, k, i) => (((H || {}).t || {})[x.cod] || {})[k]?.[i] || 0, u = (x, k, i) => (((R || {}).t || {})[x.cod] || {})[k]?.[i] || 0;
+  const tot = f => D.L.reduce((a, x) => a + f(x), 0);
+  let h = H ? `<div class="mut" style="margin:0 2px 8px">Venta del ${esc(H.fecha)} al corte ${esc(H.hora)} (Qlik Venta Horaria – Web, se actualiza cada 1–2 h).</div>` +
+    '<div class="card scroll"><table><tr><th>Tienda</th><th>SIM día</th><th>Recargas día</th><th>SIM mes</th><th>Recargas mes</th></tr>' +
+    D.L.map(x => `<tr><td><b>${esc(x.tienda)}</b><div class="mut">${esc(x.esp)}</div></td><td>${fm(v(g(x, 'sim', 0)))}</td><td>${fm(v(g(x, 'rec', 0)))}</td><td>${fm(v(g(x, 'sim', 1)))}</td><td>${fm(v(g(x, 'rec', 1)))}</td></tr>`).join('') +
+    (D.US ? '</table></div>' : (() => {
+      const e = [0, 1].map(i => ['sim', 'rec'].map(k => tot(x => g(x, k, i))));          // especialistas [[simD, recD], [simM, recM]]
+      const r = H.resto || {sim: [0, 0], rec: [0, 0]}, ro = [[r.sim[0], r.rec[0]], [r.sim[1], r.rec[1]]];
+      const fila = (n, a, cls, nota) => `<tr class="${cls}"><td>${n}${nota ? `<div class="mut">${nota}</div>` : ''}</td><td>${fm(v(a[0][0]))}</td><td>${fm(v(a[0][1]))}</td><td>${fm(v(a[1][0]))}</td><td>${fm(v(a[1][1]))}</td></tr>`;
+      const tg = [0, 1].map(i => [0, 1].map(j => e[i][j] + ro[i][j])), mesE = e[1][0] + e[1][1], mesT = tg[1][0] + tg[1][1];
+      return fila('<b>Tiendas con especialista</b>', e, 'tot', pc(mesE / mesT) + ' del mes') + fila('Resto de tiendas', ro, '', pc(1 - mesE / mesT) + ' del mes') +
+        fila('<b>Total Conecta</b>', tg, 'tot', '') + '</table></div>';
+    })()) : '';
+  if (R) h += `<h2>SIM en unidades (cierre ${R.corte.slice(8)}/${R.corte.slice(5, 7)}, reporte diario)</h2><div class="card scroll"><table><tr><th>Tienda</th><th>SIM día</th><th>SIM mes</th></tr>` +
+    D.L.map(x => `<tr><td>${esc(x.tienda)}</td><td>${u(x, 'sim', 0)}</td><td>${u(x, 'sim', 1)}</td></tr>`).join('') + '</table></div>';
+  return h;
+}
+function avance() {
+  if (!D.M) return '<div class="warn">El detalle por modelo aparece desde la próxima actualización.</div>';
+  if (!sel || !D.L.some(x => x.cod === sel)) sel = D.L[0] ? D.L[0].cod : '';
+  const x = D.L.find(t => t.cod === sel); if (!x) return '';
+  const f0 = D.V.inicioMes, nd = D.V.fecha - f0 + 1, dd = [...Array(nd).keys()];
+  const P = {};   // cod -> {n, d: [[m,u]...], m, u}
+  D.M.filter(r => r[1] === sel).forEach(([fe, c, ca, na, m, u]) => { const k = ca || na, o = P[k] || (P[k] = {n: na, d: dd.map(() => [0, 0]), m: 0, u: 0}); const i = fe - f0; if (o.d[i]) { o.d[i][0] += m; o.d[i][1] += u; } o.m += m; o.u += u; });
+  const SK = {}; ((D.S || {}).f || []).forEach(r => { if (r[0] === sel && !r[5]) SK[r[3]] = (SK[r[3]] || 0) + (+r[6] || 0); });
+  Object.entries(P).forEach(([k, o]) => o.st = SK[k]);
+  const F = Object.values(P).filter(o => o.m || o.u).sort((a, b) => b.m - a.m), tot = dd.map(i => F.reduce((a, o) => [a[0] + o.d[i][0], a[1] + o.d[i][1]], [0, 0]));
+  const cu = x.cuota || 0, falta = Math.max(cu - x.mes, 0), rest = Math.max(D.dm - D.trans, 0), p = cu ? x.mes / cu : NaN;
+  let h = D.US ? '' : '<div class="pills">' + D.L.map(t => `<button data-m="${esc(t.cod)}" class="${sel === t.cod ? 'on' : ''}">${esc(t.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  h += `<div class="kp"><div class="k"><div class="l">${esc(x.tienda)} · mes</div><div class="v">${fm(v(x.mes))}</div><div class="s">${x.um} und</div></div>
+  <div class="k"><div class="l">Avance de cuota</div><div class="v ${!isFinite(p) ? '' : p >= D.ideal ? 'ok' : 'bad'}">${pc(p)}</div><div class="s">ideal ${pc(D.ideal)} · cuota ${cu ? fm(v(cu)) : '–'}</div></div>
+  <div class="k"><div class="l">Te falta</div><div class="v">${cu ? fm(v(falta)) : '–'}</div><div class="s">${cu && rest > 0 ? fm(v(falta / rest)) + ' por día' : ''}</div></div></div>`;
+  if (!F.length) return h + '<div class="card mut">Sin venta de desbloqueados en el mes.</div>';
+  const c = (a, z) => cel === 'u' ? (a[1] || '') : (a[0] ? Math.round(v(a[0]) / 100) / 10 + 'k' : ''), dia_ = i => fser(f0 + i).getUTCDate();
+  h += `<div class="pills"><button data-c="u" class="${cel === 'u' ? 'on' : ''}">Unidades por día</button><button data-c="m" class="${cel === 'm' ? 'on' : ''}">Soles por día</button></div>`;
+  h += '<div class="card scroll"><table class="mt"><tr><th>Modelo</th><th>Und</th><th>Venta</th><th>Stock</th>' + dd.map(i => `<th>${dia_(i)}</th>`).join('') + '</tr>' +
+    F.map(o => `<tr><td class="nm">${esc(o.n)}</td><td><b>${o.u}</b></td><td>${fm(v(o.m))}</td><td class="${o.st ? '' : 'bad'}">${o.st ?? 0}</td>` + o.d.map(a => `<td class="${a[0] || a[1] ? '' : 'z'}">${c(a) || '·'}</td>`).join('') + '</tr>').join('') +
+    `<tr class="tot"><td>Total</td><td>${F.reduce((a, o) => a + o.u, 0)}</td><td>${fm(v(F.reduce((a, o) => a + o.m, 0)))}</td><td>${F.reduce((a, o) => a + (o.st || 0), 0)}</td>` + tot.map(a => `<td>${c(a) || '·'}</td>`).join('') + '</tr></table></div>';
+  const ci = D.V.cierre ? fser(D.V.cierre).getUTCDate() : 0;
+  return h + `<p class="foot">Desbloqueados de la tienda (Retail + Kiosko), del 1 al ${dia_(nd - 1)}. ${ci ? `Del 1 al ${ci}: reporte diario de cierre; ${ci + 1 <= dia_(nd - 1) ? `del ${ci + 1} en adelante: ` : ''}hoy en vivo (Qlik horario).` : ''} Stock = stock en tienda al último cierre (sin exhibición); en rojo, modelo que vende y está en 0. Desliza la tabla a la derecha para ver todos los días.</p>`;
+}
+function stock() {
+  const S = D.S; if (!S || !(S.f || []).length) return '<div class="warn">Aún no hay stock del reporte diario.</div>';
+  if (!sel || !D.L.some(x => x.cod === sel)) sel = D.L[0] ? D.L[0].cod : '';
+  const x = D.L.find(t => t.cod === sel) || {tienda: sel};
+  const R = S.f.filter(r => r[0] === sel), ex = R.filter(r => r[5]).reduce((a, r) => a + (+r[6] || 0), 0);
+  const cob = r => { const v30 = +r[9] || 0, st = +r[6] || 0; return v30 > 0 ? st / (v30 / 30) : (st > 0 ? Infinity : 0); };
+  const V = R.filter(r => !r[5] && ((+r[6] || 0) > 0 || (+r[7] || 0) > 0)).map(r => ({m: r[1] || '', g: r[2] || '', sku: r[3], n: r[4] || r[3], st: +r[6] || 0, tr: +r[7] || 0, vm: +r[8] || 0, v30: +r[9] || 0, ds: parseInt(r[10], 10), c: cob(r)}));
+  const st = V.reduce((a, r) => a + r.st, 0), tr = V.reduce((a, r) => a + r.tr, 0), v30 = V.reduce((a, r) => a + r.v30, 0);
+  const sobre = V.filter(r => r.c > 60), quiebre = V.filter(r => r.v30 > 0 && r.c < 7);
+  const L = sf === 'sobre' ? sobre : sf === 'quiebre' ? quiebre : V;
+  const G = {}; L.forEach(r => (G[r.m || 'OTRAS'] = G[r.m || 'OTRAS'] || []).push(r));
+  const marcas = Object.keys(G).sort((a, b) => G[b].reduce((s, r) => s + r.st, 0) - G[a].reduce((s, r) => s + r.st, 0) || a.localeCompare(b));
+  marcas.forEach(m => G[m].sort((a, b) => a.n.localeCompare(b.n, 'es', {numeric: true})));
+  const dias = c => c === Infinity ? 'sin venta' : Math.round(c) + ' d', cls = r => r.c > 60 ? 'bad' : r.v30 > 0 && r.c < 7 ? 'bad' : '';
+  let h = D.US ? '' : '<div class="pills">' + D.L.map(t => `<button data-m="${esc(t.cod)}" class="${sel === t.cod ? 'on' : ''}">${esc(t.tienda.split(' - ')[0])}</button>`).join('') + '</div>';
+  h += `<div class="kp"><div class="k"><div class="l">${esc(x.tienda)} · stock</div><div class="v">${st} und</div><div class="s">${tr ? tr + ' en tránsito · ' : ''}${ex} en exhibición</div></div>
+  <div class="k"><div class="l">Cobertura total</div><div class="v">${v30 ? Math.round(st / (v30 / 30)) + ' días' : '–'}</div><div class="s">venta 30 días: ${v30} und</div></div>
+  <div class="k"><div class="l">A revisar</div><div class="v">${sobre.length + quiebre.length} SKU</div><div class="s">${sobre.length} sobre-stock · ${quiebre.length} por quebrar</div></div></div>`;
+  h += `<div class="pills"><button data-f="todo" class="${sf === 'todo' ? 'on' : ''}">Todos (${V.length})</button><button data-f="sobre" class="${sf === 'sobre' ? 'on' : ''}">Sobre-stock (${sobre.length})</button><button data-f="quiebre" class="${sf === 'quiebre' ? 'on' : ''}">Por quebrar (${quiebre.length})</button></div>`;
+  h += '<div class="card scroll"><table class="mt"><tr><th>Modelo</th><th>Stock</th><th>Tráns.</th><th>Vta mes</th><th>Vta 30d</th><th>Cobertura</th><th>Sin mov.</th></tr>' +
+    (L.length ? marcas.map(m => { const g = G[m], t = k => g.reduce((a, r) => a + r[k], 0), c = t('v30') ? t('st') / (t('v30') / 30) : (t('st') ? Infinity : 0);
+      return `<tr class="tot"><td>${esc(m)} <span class="mut">(${g.length})</span></td><td>${t('st')}</td><td>${t('tr') || ''}</td><td>${t('vm') || ''}</td><td>${t('v30') || ''}</td><td>${dias(c)}</td><td></td></tr>` +
+        g.map(r => `<tr><td class="nm">${esc(r.n)}${r.g ? `<div class="mut">${esc(r.g)}</div>` : ''}</td><td><b>${r.st}</b></td><td>${r.tr || ''}</td><td>${r.vm || ''}</td><td>${r.v30 || ''}</td><td class="${cls(r)}">${dias(r.c)}</td><td>${isFinite(r.ds) ? r.ds + ' d' : ''}</td></tr>`).join(''); }).join('')
+      : '<tr><td colspan="7" class="mut">Nada en esta vista.</td></tr>') + '</table></div>';
+  return h + `<p class="foot">${esc(S.titulo || 'Stock del reporte diario')}. Cobertura = stock ÷ venta diaria de los últimos 30 días. En rojo: más de 60 días o sin venta (sobre-stock), o menos de 7 días con venta (por quebrar). No incluye exhibición (SKU -EX).</p>`;
+}
+const b64 = t => Uint8Array.from(atob(t.trim()), c => c.charCodeAt(0));
+async function derivar(pw) {
+  const r = await fetch(BASE + 'sal.json?t=' + Date.now(), {cache: 'no-store'}), s = await r.json();
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(s.sal), iterations: s.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+}
+async function leer(p) {
+  const url = CIFRADO ? BASE + p.replace(/\.json$/, '.enc') : p;
+  const r = await fetch(url + '?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status);
+  if (!CIFRADO) return r.json();
+  const b = b64(await r.text());
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, KEY, b.slice(12))));
+}
+function pedirClave(msg) {
+  $('st').textContent = 'Acceso privado';
+  $('main').innerHTML = `<form class="lgn" id="lgn"><b>Ingresa con tu usuario</b><div class="mut">Se recordará en este dispositivo.</div><label for="us">Usuario</label><input id="us" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>${msg ? `<div class="warn">${msg}</div>` : ''}<button>Entrar</button></form>`;
+  $('us').focus();
+}
+async function carpeta(u) {
+  u = u.trim().toLowerCase(); if (u === 'admin') return 'd/';
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tel-u:' + u)));
+  return 'u/' + [...h].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 20) + '/';
+}
+async function entrar(us, pw, guardar) {
+  try { BASE = await carpeta(us); KEY = await derivar(pw); await leer('data.json'); }
+  catch (e) { KEY = null; try { localStorage.removeItem('tel_pw'); } catch (x) {} pedirClave(guardar ? 'Usuario o contraseña incorrectos.' : ''); return; }
+  if (guardar) try { localStorage.setItem('tel_us', us); localStorage.setItem('tel_pw', pw); } catch (x) {}
+  leerDias(); cargar();
+}
+async function leerDias() {
+  let L = []; try { L = await leer('dias/index.json'); } catch (e) { return; }
+  $('dia').innerHTML = '<option value="">Hoy (en vivo)</option>' + L.map(f => `<option value="${esc(f)}">${esc(f.slice(8) + '/' + f.slice(5, 7))}</option>`).join('');
+  $('dia').value = dia;
+}
+async function cargar() {
+  if (CIFRADO && !KEY) return;
+  try { D = preparar(await leer(dia ? 'dias/' + dia + '.json' : 'data.json')); pintar(); }
+  catch (e) { $('main').innerHTML = '<div class="warn">No se pudieron leer los datos. Prueba ↻ en un momento.</div>'; }
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; try { localStorage.setItem('tel_tab', tab); } catch (x) {} pintar(); });
+$('main').addEventListener('submit', e => { if (e.target.id === 'lgn') { e.preventDefault(); entrar($('us').value, $('pw').value, true); } });
+$('main').addEventListener('click', e => {
+  const m = e.target.closest('[data-m]'); if (m) { sel = m.dataset.m; pintar(); return; }
+  const c = e.target.closest('[data-c]'); if (c) { cel = c.dataset.c; pintar(); return; }
+  const fz = e.target.closest('[data-f]'); if (fz) { sf = fz.dataset.f; pintar(); return; }
+  const s = e.target.closest('[data-s]'); if (s && !(D && D.US)) { sel = s.dataset.s; tab = 'hora'; pintar(); window.scrollTo(0, 0); } });
+$('out').addEventListener('click', () => { try { localStorage.removeItem('tel_pw'); localStorage.removeItem('tel_us'); } catch (x) {} KEY = null; D = null; sel = ''; $('tabs').innerHTML = ''; pedirClave(''); });
+$('ref').addEventListener('click', () => { leerDias(); cargar(); });
+$('dia').addEventListener('change', e => { dia = e.target.value; cargar(); });
+if (CIFRADO) { let pw = null, us = null; try { pw = localStorage.getItem('tel_pw'); us = localStorage.getItem('tel_us') || (pw ? 'admin' : null); } catch (e) {} pw && us ? entrar(us, pw, false) : pedirClave(''); } else { leerDias(); cargar(); }
+setInterval(() => { if (!dia && (!CIFRADO || KEY)) cargar(); }, 5 * 60e3);
+}
+</script></body></html>
